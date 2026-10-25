@@ -2105,3 +2105,14 @@ ol.guide-steps li::before {
 @media (prefers-reduced-motion: reduce) {
   .guide-progress span, .guide-toc a { transition: none; }
 }
+
+/* Guide top bar: "Expert Elicitation / About the study", the first part links home */
+.guide-crumbs { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.guide-home {
+  background: none; border: none; padding: 0; cursor: pointer;
+  font-size: 0.9rem; font-weight: 400; letter-spacing: -0.02em; color: var(--g-ink);
+}
+.guide-home:hover { text-decoration: underline; text-underline-offset: 3px; }
+.guide-home:focus-visible { outline: 2px solid var(--g-accent); outline-offset: 4px; border-radius: 2px; }
+.guide-crumb-sep { color: var(--g-line); font-size: 0.9rem; }
+.guide-crumbs .guide-topbar-title { color: var(--g-muted); font-weight: 500; white-space: nowrap; }

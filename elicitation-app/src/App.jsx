@@ -138,6 +138,12 @@ const initialExpert = {
   personalId: '',
 };
 
+// The study guide has its own address, /about. There is no router: the guide is
+// an overlay, and the address bar and the Back button are kept in sync with it.
+const ABOUT_PATH = '/about';
+const HOME_TITLE = document.title;
+const isAboutPath = () => window.location.pathname.replace(/\/+$/, '') === ABOUT_PATH;
+
 const fmIdsForTrack = (track) => {
   if (track === "A") return ["jailbreaking", "sycophancy", "sleeper_agents_backdoor"];
   if (track === "B") return ["jailbreaking", "sycophancy", "deceptive_alignment"];
@@ -157,7 +163,36 @@ export default function App() {
   const [currentTechIndex, setCurrentTechIndex] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
-  const [showGuide, setShowGuide] = useState(false);
+  const [showGuide, setShowGuide] = useState(() => isAboutPath());
+
+  // Back / Forward between "/" and "/about" open and close the guide.
+  useEffect(() => {
+    const onPop = () => setShowGuide(isAboutPath());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  useEffect(() => {
+    document.title = showGuide ? 'About the study | Expert Elicitation' : HOME_TITLE;
+  }, [showGuide]);
+
+  // Query parameters (e.g. ?variant=detailed) are kept on every address change.
+  const openGuide = () => {
+    if (!isAboutPath()) {
+      window.history.pushState({ guide: true }, '', ABOUT_PATH + window.location.search);
+    }
+    setShowGuide(true);
+  };
+
+  const closeGuide = () => {
+    if (isAboutPath()) {
+      // Opened from within the app: step back so Back doesn't reopen it.
+      // Opened directly at /about: there is nothing to go back to, so swap the address.
+      if (window.history.state?.guide) window.history.back();
+      else window.history.replaceState(null, '', '/' + window.location.search);
+    }
+    setShowGuide(false);
+  };
   // A response saved in this browser from an earlier visit (see draft.js).
   const [savedDraft, setSavedDraft] = useState(() => loadDraft());
   // The item currently being edited, kept so a half-filled item survives a reload.
@@ -187,7 +222,7 @@ export default function App() {
 
   const goHome = () => {
     if (isInProgress) setSavedDraft(loadDraft());
-    setShowGuide(false);
+    if (showGuide) closeGuide();
     setStep(STEPS.LANDING);
     window.scrollTo(0, 0);
   };
@@ -315,7 +350,7 @@ export default function App() {
           currentTech={currentTechniques[currentTechIndex]}
           totalSteps={totalSteps}
           completedSteps={completedSteps}
-          onOpenGuide={() => setShowGuide(true)}
+          onOpenGuide={openGuide}
           autosaved={isInProgress}
           onHome={goHome}
         />
@@ -324,7 +359,7 @@ export default function App() {
         {step === STEPS.LANDING && (
           <LandingPage
             onStart={savedDraft ? resumeDraft : () => setStep(STEPS.EXPERT_PROFILE)}
-            onOpenGuide={() => setShowGuide(true)}
+            onOpenGuide={openGuide}
             draft={
               savedDraft && {
                 round: savedDraft.expert?.round,
@@ -418,11 +453,12 @@ export default function App() {
       </main>
       {showGuide && (
         <StudyGuide
-          onClose={() => setShowGuide(false)}
+          onClose={closeGuide}
+          onHome={goHome}
           onStart={
             step === STEPS.LANDING
               ? () => {
-                  setShowGuide(false);
+                  closeGuide();
                   setStep(STEPS.EXPERT_PROFILE);
                 }
               : undefined

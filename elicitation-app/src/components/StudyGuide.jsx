@@ -111,7 +111,7 @@ function PaperLink({ paper }) {
   );
 }
 
-export default function StudyGuide({ onClose, onStart }) {
+export default function StudyGuide({ onClose, onStart, onHome }) {
   const closeRef = useRef(null);
   const scrollRef = useRef(null);
 
@@ -183,7 +183,13 @@ export default function StudyGuide({ onClose, onStart }) {
     >
       <header className="guide-topbar">
         <div className="guide-topbar-inner">
-          <span className="guide-topbar-title">About the study</span>
+          <nav className="guide-crumbs" aria-label="Breadcrumb">
+            <button type="button" className="guide-home" onClick={onHome} title="Go to the start page">
+              Expert Elicitation
+            </button>
+            <span className="guide-crumb-sep" aria-hidden="true">/</span>
+            <span className="guide-topbar-title" aria-current="page">About the study</span>
+          </nav>
           <button ref={closeRef} className="btn-ghost btn-sm guide-close" onClick={onClose}>
             <X size={15} strokeWidth={2} /> Close
           </button>
