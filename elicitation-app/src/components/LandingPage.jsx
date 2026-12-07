@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { alignmentTechniques } from '../data/alignmentTechniques';
 import { failureModes, failureModeCategories } from '../data/failureModes';
-import { ANONYMOUS, INTEREST_FORM_URL } from '../config';
+import { ANONYMOUS, INTEREST_FORM_URL, GITHUB_URL } from '../config';
 
 // Everything below is derived from the active config (see src/config.js): the
 // item count and the scope lists follow whichever techniques / failure modes
@@ -159,6 +159,14 @@ export default function LandingPage({ onStart, onOpenGuide, draft, onStartOver }
         <p className="lp-footnote">
           AI Safety Elicitation Study · {failureModes.length} failure modes ·{' '}
           {alignmentTechniques.length} techniques
+          {GITHUB_URL && (
+            <>
+              {' · '}
+              <a className="lp-footnote-link" href={GITHUB_URL} target="_blank" rel="noreferrer">
+                Source code on GitHub <ArrowUpRight size={12} strokeWidth={2} />
+              </a>
+            </>
+          )}
         </p>
       </footer>
     </div>

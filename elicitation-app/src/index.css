@@ -2042,6 +2042,12 @@ ol.guide-steps li::before {
 .lp-footer h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500; letter-spacing: -0.03em; }
 .lp-footer > .lp-muted { margin: 10px 0 28px; font-size: 0.95rem; }
 .lp-footnote { margin-top: 72px; font-size: 0.78rem; color: #98a2b3; }
+.lp-footnote-link {
+  display: inline-flex; align-items: center; gap: 2px;
+  color: inherit; text-decoration: underline; text-decoration-color: var(--lp-line); text-underline-offset: 3px;
+}
+.lp-footnote-link:hover { color: var(--lp-ink); text-decoration-color: currentColor; }
+.lp-footnote-link:focus-visible { outline: 2px solid var(--lp-accent); outline-offset: 3px; }
 
 @media (max-width: 900px) {
   .lp-hero { padding-block: 72px 56px; }

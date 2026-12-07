@@ -79,3 +79,5 @@ export const CONTACT_EMAIL = 'bajracharya.yunika@gmail.com';
 // Optional expression-of-interest form (Google Form), kept separate from the
 // survey so contact details are never linked to responses. Empty = links hidden.
 export const INTEREST_FORM_URL = 'https://forms.gle/mGAKowiN2rY976nz6';
+
+export const GITHUB_URL = 'https://github.com/Yunika-Bajracharya/Alignment_Failure_Risk_Elicitation';
